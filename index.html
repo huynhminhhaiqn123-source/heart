@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Love Story For Ly ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  overflow:hidden;
+  height:100vh;
+  background:
+  radial-gradient(circle at top,#2c003e 0%,#120018 45%,#000 100%);
+  font-family:'Poppins',sans-serif;
+  color:white;
+}
+
+.scene{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  opacity:0;
+  pointer-events:none;
+  transition:1s;
+  padding:20px;
+  text-align:center;
+}
+
+.scene.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.title{
+  font-family:'Dancing Script',cursive;
+  font-size:70px;
+  margin-bottom:20px;
+  text-shadow:
+    0 0 15px #ff77aa,
+    0 0 30px #ff77aa;
+}
+
+.text{
+  max-width:700px;
+  line-height:1.8;
+  font-size:20px;
+  color:#ffe9f3;
+}
+
+.btn{
+  margin-top:40px;
+  padding:14px 32px;
+  border:none;
+  border-radius:999px;
+  background:linear-gradient(45deg,#ff4d88,#ff77aa);
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+  transition:.3s;
+  box-shadow:0 0 20px rgba(255,90,140,.5);
+}
+
+.btn:hover{
+  transform:scale(1.07);
+}
+
+/* Stars */
+
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  border-radius:50%;
+  animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+  0%,100%{opacity:.2}
+  50%{opacity:1}
+}
+
+/* Heart */
+
+.big-heart{
+  position:relative;
+  width:180px;
+  height:180px;
+  background:#ff2d75;
+  transform:rotate(-45deg);
+  margin:40px 0;
+  animation:beat 1.2s infinite;
+}
+
+.big-heart::before,
+.big-heart::after{
+  content:"";
+  position:absolute;
+  width:180px;
+  height:180px;
+  background:#ff2d75;
+  border-radius:50%;
+}
+
+.big-heart::before{
+  top:-90px;
+  left:0;
+}
+
+.big-heart::after{
+  left:90px;
+  top:0;
+}
+
+@keyframes beat{
+  0%,100%{transform:rotate(-45deg) scale(1)}
+  50%{transform:rotate(-45deg) scale(1.08)}
+}
+
+/* Final */
+
+.final-name{
+  font-family:'Dancing Script',cursive;
+  font-size:120px;
+  animation:glow 2s infinite;
+}
+
+@keyframes glow{
+  0%,100%{
+    text-shadow:
+      0 0 10px #fff,
+      0 0 30px #ff4d88,
+      0 0 60px #ff4d88;
+  }
+
+  50%{
+    text-shadow:
+      0 0 20px #fff,
+      0 0 50px #ff77aa,
+      0 0 90px #ff77aa;
+  }
+}
+
+.rain-heart{
+  position:absolute;
+  top:-50px;
+  color:#ff77aa;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+.music{
+  position:absolute;
+  bottom:15px;
+  font-size:13px;
+  opacity:.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Scene 1 -->
+<div class="scene active" id="scene1">
+  <div class="title">Hi Ly ✨</div>
+
+  <div class="text">
+    Anh có một điều muốn cho em xem...<br>
+    Nhưng phải tự tay em mở nó ❤️
+  </div>
+
+  <button class="btn" onclick="nextScene(1)">
+    Chạm vào đây
+  </button>
+</div>
+
+<!-- Scene 2 -->
+<div class="scene" id="scene2">
+
+  <div class="big-heart"></div>
+
+  <div class="text">
+    Giữa hàng triệu người...<br>
+    Em là 1 người đặc biệt và là phiên bản giới hạn duy nhất.<br>
+    Tin anh đi, không ai có thể sao chép em dù là chỉ là 1 chút nào đó
+  </div>
+
+  <button class="btn" onclick="nextScene(2)">
+    Tiếp tục...
+  </button>
+
+</div>
+
+<!-- Scene 3 -->
+<div class="scene" id="scene3">
+
+  <div class="title">Every Moment ✨</div>
+
+  <div class="text">
+    Có những người chỉ lướt qua nhau.<br><br>
+
+    Nhưng cũng có người khiến tim mình rung động
+    chỉ bằng một ánh mắt...<br><br>
+
+    Và em là người đó.
+  </div>
+
+  <button class="btn" onclick="nextScene(3)">
+    Một điều cuối cùng...
+  </button>
+
+</div>
+
+<!-- Final -->
+<div class="scene" id="scene4">
+
+  <div class="final-name">
+    Ly ❤️
+  </div>
+
+  <div class="text" style="margin-top:20px">
+    Anh thích em.<br>
+    Không phải một chút...<br>
+    mà là rất nhiều.
+  </div>
+
+</div>
+
+<div class="music">
+  Ngày sẽ đẹp hơn nếu mỗi ngày anh đều thấy nụ cười của em ✨
+</div>
+
+<script>
+
+/* Stars */
+
+for(let i=0;i<120;i++){
+
+  let star=document.createElement("div");
+
+  star.className="star";
+
+  star.style.left=Math.random()*100+"%";
+  star.style.top=Math.random()*100+"%";
+
+  star.style.animationDelay=Math.random()*3+"s";
+
+  document.body.appendChild(star);
+}
+
+/* Scene */
+
+function nextScene(current){
+
+  document
+    .getElementById("scene"+current)
+    .classList.remove("active");
+
+  document
+    .getElementById("scene"+(current+1))
+    .classList.add("active");
+
+  if(current+1===4){
+    heartRain();
+  }
+}
+
+/* Heart Rain */
+
+function heartRain(){
+
+  setInterval(()=>{
+
+    let h=document.createElement("div");
+
+    h.className="rain-heart";
+
+    h.innerHTML="❤";
+
+    h.style.left=Math.random()*100+"%";
+
+    h.style.fontSize=(Math.random()*30+15)+"px";
+
+    h.style.animationDuration=
+      (Math.random()*3+3)+"s";
+
+    document.body.appendChild(h);
+
+    setTimeout(()=>{
+      h.remove();
+    },6000);
+
+  },200);
+}
+
+</script>
+
+</body>
+</html>
